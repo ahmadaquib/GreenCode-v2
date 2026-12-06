@@ -10,7 +10,7 @@ GreenCode Analyzer is a proactive tool that predicts:
 - 🌍 **Carbon emissions** (gCO₂, region-based)
 - 💸 **Cloud execution cost** (USD)
 
-Unlike traditional profilers that only measure energy *after* execution, GreenCode uses a **Hybrid Prediction Engine** (Physics-based modeling + XGBoost ML) to estimate resource usage using static analysis, achieving a 58% error reduction over physics-only models.
+Unlike traditional profilers that only measure energy *after* execution, GreenCode uses a **Hybrid Prediction Engine** (Physics-based modeling + XGBoost ML) to estimate resource usage from static analysis. The physics model gives a first estimate and the ML model learns to correct its error.
 
 ---
 
@@ -47,7 +47,7 @@ python -m core.train_model
 *(This creates `models/residual_model.pkl` and `models/model_meta.json`)*
 
 ### 3. Run the Dashboard
-Unleash the visual Streamlit app:
+Run the Streamlit dashboard:
 ```bash
 streamlit run app.py
 ```
@@ -61,6 +61,14 @@ Open `http://localhost:8501` in your browser.
 2. **Physics Estimation:** `Power = P_cpu + P_mem + P_io + P_net` based on an AWS t3.medium profile.
 3. **ML Correction:** XGBoost model predicts the residual error (Actual - Physics), correcting for non-linear code behaviors.
 4. **Carbon Engine:** Multiplies energy (kWh) by Regional Carbon Intensity (gCO₂/kWh).
+
+---
+
+## 📊 Results and limitations
+
+On the bundled **synthetic** dataset (10,000 samples, 80/20 train/test split; see `models/model_meta.json`), the hybrid model reduces mean absolute error on the held-out test set from **10.96 J** (physics-only) to **3.24 J**, with a test R² of **0.87**.
+
+These numbers show that the pipeline works end to end. They are not measurements of real programs on real hardware, because the training energy values are generated from a model, not metered. The full evaluation is in the paper linked below.
 
 ---
 
