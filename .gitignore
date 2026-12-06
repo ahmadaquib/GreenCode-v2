@@ -6,3 +6,6 @@ venv/
 pip_*_log.txt
 .env
 .DS_Store
+
+# AI tooling
+.gemini/
